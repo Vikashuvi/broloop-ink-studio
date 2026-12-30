@@ -1,0 +1,98 @@
+{
+  "title": "60-Second Ink Stickman Episode Template",
+  "duration": 60.0,
+  "fps": 30,
+  "bpm": 118,
+  "voice": "en-US-AndrewNeural",
+  "fallback_voice": "en-US-GuyNeural",
+  "rate": "+4%",
+  "seed": 2026,
+  "silence_windows": [
+    [46.1, 47.0]
+  ],
+  "lines": [
+    {
+      "id": "beat1_hook",
+      "start": 0.35,
+      "text": "Replace with a sharp cold-open hook showing the conflict on frame one.",
+      "chunks": [
+        [0.0, 0.48, "Cold-open hook line 1"],
+        [0.48, 1.0, "conflict on frame one."]
+      ]
+    },
+    {
+      "id": "beat2_promise",
+      "start": 5.5,
+      "text": "State the absurd rule or fake promise with exact numbers.",
+      "chunks": [
+        [0.0, 0.5, "State the absurd rule"],
+        [0.5, 1.0, "with exact numbers."]
+      ]
+    },
+    {
+      "id": "beat3_competence",
+      "start": 12.5,
+      "text": "Show the hero solving it cleanly with hyper-specific details.",
+      "chunks": [
+        [0.0, 0.5, "Show the hero solving it"],
+        [0.5, 1.0, "with specific details."]
+      ]
+    },
+    {
+      "id": "beat4_ego",
+      "start": 21.5,
+      "text": "The arrogant foil rejects the fix and doubles down.",
+      "chunks": [
+        [0.0, 0.52, "The arrogant foil rejects it"],
+        [0.52, 1.0, "and doubles down."]
+      ]
+    },
+    {
+      "id": "beat5_betrayal",
+      "start": 30.0,
+      "text": "Lowest point: add a physical contact pause and stamp slam.",
+      "chunks": [
+        [0.0, 0.46, "Lowest point: betrayal,"],
+        [0.46, 1.0, "contact pause + stamp slam."]
+      ]
+    },
+    {
+      "id": "beat6_turn",
+      "start": 38.5,
+      "text": "Eyes narrow first, then the clever reversal flips the script.",
+      "chunks": [
+        [0.0, 0.48, "Eyes narrow first—"],
+        [0.48, 1.0, "clever reversal flips it."]
+      ]
+    },
+    {
+      "id": "beat7_payoff",
+      "start": 47.0,
+      "text": "Drop the music right before this line, then unleash the karma payoff.",
+      "chunks": [
+        [0.0, 0.5, "Cut the music first,"],
+        [0.5, 1.0, "then hit the karma payoff."]
+      ]
+    },
+    {
+      "id": "beat8_button",
+      "start": 54.5,
+      "text": "End with one unforgettable button line and clean loop back.",
+      "chunks": [
+        [0.0, 0.5, "One unforgettable line."],
+        [0.5, 1.0, "Clean loop back to zero."]
+      ]
+    }
+  ],
+  "sfx": [
+    { "t": 0.45, "kind": "pop", "gain": 0.45 },
+    { "t": 5.8, "kind": "click", "gain": 0.5 },
+    { "t": 14.0, "kind": "coin", "gain": 0.45 },
+    { "t": 22.8, "kind": "buzzer", "gain": 0.5 },
+    { "t": 31.6, "kind": "stamp", "gain": 0.85 },
+    { "t": 40.5, "kind": "powerdown", "gain": 0.5 },
+    { "t": 46.8, "kind": "boom", "gain": 0.82 },
+    { "t": 47.05, "kind": "boing", "gain": 0.72 },
+    { "t": 55.2, "kind": "chime", "gain": 0.5 }
+  ]
+}

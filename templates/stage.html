@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BroLoop Ink Studio — 60s Stage Template</title>
+  <style>
+    /* Provide local Montserrat WOFF2 under assets/fonts/ for offline deterministic renders */
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1B1517; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script type="module">
+import { PALETTE, blinkAt, eyesFirstTurn, lipSyncOpen, impactShake, smoothstep } from '/engine/palette.js';
+import { drawStickman } from '/engine/rig.js';
+import {
+  makeGrainPattern, drawOfficeBg, drawSunsetBg, drawBadge,
+  drawStamp, drawDustBurst, drawSmokePlume, drawCaption,
+  drawPostProcess, drawSafeZoneGuides,
+} from '/engine/props-fx.js';
+
+const W = 1080, H = 1920, FPS = 30;
+const ctx = document.getElementById('stage').getContext('2d');
+const grain = makeGrainPattern(ctx);
+const showSafe = new URLSearchParams(location.search).has('safeZones');
+
+let timeline = { duration: 60.0, frames: 1800, captions: [] };
+
+window.renderFrame = function (f) {
+  const t = f / FPS;
+  ctx.clearRect(0, 0, W, H);
+
+  if (t < 46.5) {
+    drawOfficeBg(ctx, W, H, t > 30.0);
+    const { eye, head } = eyesFirstTurn(f, 90, 0.7);
+    const shake = impactShake(t, 31.6, 0.4, 20);
+    ctx.save(); ctx.translate(shake.x, shake.y);
+
+    drawStickman(ctx, {
+      role: 'hero', x: 310, y: 1215, scale: 0.96,
+      eyeX: eye, turn: head * 0.4,
+      blink: blinkAt(f, [45, 130, 240]),
+      expr: t > 38 ? 'smug' : t > 31.6 ? 'shock' : 'neutral',
+      talkOpen: lipSyncOpen(t, [[0.35, 3.2]]),
+    });
+    drawStickman(ctx, {
+      role: 'boss', x: 775, y: 1215, scale: 1.0,
+      expr: t > 46.0 ? 'shock' : 'smug',
+      hatLift: t > 46.0 ? 120 : 0,
+    });
+
+    if (t >= 31.6 && t < 38.0) {
+      drawDustBurst(ctx, 540, 420, (t - 31.6) / 0.55);
+      drawStamp(ctx, 'FIRED', 540, 415, (t - 31.6) / 0.16);
+    }
+    ctx.restore();
+  } else {
+    drawSunsetBg(ctx, W, H);
+    drawSmokePlume(ctx, 210, 720, t - 46.5, 6);
+    drawBadge(ctx, 'BROLOOP', 900, 110, PALETTE.gold, PALETTE.ink, 28);
+    drawStickman(ctx, {
+      role: 'hero', x: 540, y: 1215, scale: 1.1,
+      coolShades: true, expr: 'grin',
+      walk: t * 9.5, walkAmp: 1,
+    });
+  }
+
+  drawPostProcess(ctx, W, H, grain, t, timeline.duration);
+  drawCaption(ctx, W, H, timeline.captions, t);
+  if (showSafe) drawSafeZoneGuides(ctx, W, H);
+  return true;
+};
+
+async function init() {
+  await document.fonts.ready;
+  try { timeline = await (await fetch('/audio/timeline.json')).json(); } catch {}
+  window.renderFrame(0);
+  window.__READY = true;
+}
+init();
+</script>
+</body>
+</html>
